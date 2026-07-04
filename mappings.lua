@@ -18,6 +18,8 @@ map("n", "<leader>q", "<cmd>close<CR>", {desc = "Close Currently Opened Window"}
 map("n", "<leader>=", "<C-w>=", {desc = "Equalizes Window Length and Height"})
 map("n", "<C-_>", "gcc", {remap = true})
 map("i", "<C-_>", "<ESC>gcc", {remap = true})
+map("n", "<leader>>", "5<C-w>>", {desc = "Widden Current Window"})
+map("n", "<leader><", "5<C-w><", {desc = "Narrow Current Window"})
 
 vim.keymap.del("n", "<M-v>")
 vim.keymap.del("n", "<M-h>")
