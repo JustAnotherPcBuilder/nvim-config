@@ -24,6 +24,7 @@ map("n", "<leader>>", "5<C-w>>", {desc = "Widden Current Window"})
 map("n", "<leader><", "5<C-w><", {desc = "Narrow Current Window"})
 
 map("n", "<CR>", "o<ESC>", {desc = "Add New Line Under Current Line"})
+map("n", "<BS>", "hx", {desc = "Functions as normal Backspace on normal mode"})
 
 --CTRL-/ comment line
 map("n", "<C-_>", "gcc", {remap = true})
