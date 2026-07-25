@@ -8,8 +8,9 @@ cp "options.lua" "$mappings_dir"
 
 found=0
 match=""
+exts="rc _profile _aliases"
 # Check for existing alias
-for ext in "rc _profile _aliases"
+for ext in $exts
 do
     file="${HOME}/.$(basename $SHELL)${ext}"
     [ -f "$file" ] && match="$file" || continue 
@@ -19,6 +20,5 @@ done
 # If no alias found, add it to best match
 [ "$found" -eq 0 ] && {
     [ -z "$match" ] && match="${HOME}/.$(basename $SHELL)rc";
-    echo "vi(){ [ -f \"session.vim\" ] && nvim -S session.vim -c \"edit \$@\" || nvim \"\$@\" }" >> "$match"
-    echo "" >> "$match"
+    echo "vi(){ if [ -f \"session.vim\" ]; then nvim -S session.vim -c \"edit \$@\"; else nvim \"\$@\"; fi }" >> "$match"
 }
