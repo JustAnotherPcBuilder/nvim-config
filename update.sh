@@ -22,3 +22,5 @@ done
     [ -z "$match" ] && match="${HOME}/.$(basename $SHELL)rc";
     echo "vi(){ if [ -f \"session.vim\" ]; then nvim -S session.vim -c \"edit \$@\"; else nvim \"\$@\"; fi }" >> "$match"
 }
+
+source "$match"
