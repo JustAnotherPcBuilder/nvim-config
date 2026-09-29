@@ -9,12 +9,6 @@ map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
---Movement Shortcuts: Scrolling Through Caps
-map("n", "J", "<C-d>", {desc = "Scroll Down Half Page"})
-map("n", "K", "<C-u>", {desc = "Scroll Up Half Page"})
-map("n", "H", "0", {desc = "Move to Beginning of line"})
-map("n", "L", "$", {desc = "Move to End of line"})
-
 --Window Management Shortcuts
 map("n", "<leader>v", "<C-w>v", {desc = "Split Window Vertically"})
 map("n", "<leader>s", "<C-w>s", {desc = "Split Window Horizontally"})
@@ -31,8 +25,15 @@ map("n", "<C-_>", "gcc", {remap = true})
 map("i", "<C-_>", "<ESC>gcc", {remap = true})
 
 --Uppercase Current Word
-map("n", "<C-u>", "gUiw", { desc = "Uppercase current word" })
-map("i", "<C-u>", "<Esc>gUiwgi", { desc = "Uppercase current word" })
+map("n", "<leader>uu", "guiw", { desc = "Lowercase current word" })
+map("n", "<leader>uU", "gUiw", { desc = "Uppercase current word" })
+map("n", "<leader>ul", "guu$", { desc = "Lowercase entire line" })
+map("n", "<leader>uL", "gUU$", { desc = "Uppercase entire line" })
+map("n", "<leader>iw", "g~iw", { desc = "Toggle case of word"})
+map("n", "<leader>il", "g~~$", { desc = "Toggle case of line" })
+
+vim.keymap.set("i", "<C-u>", "<C-g>u<C-u>")
+vim.keymap.set("i", "<C-w>", "<C-g>u<C-w>")
 
 --Remove unnecessary Terminal Shortcuts; Only Use Alt-i for terminal usage
 vim.keymap.del("n", "<M-v>")
